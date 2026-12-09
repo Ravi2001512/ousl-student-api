@@ -1,8 +1,10 @@
 
 package lk.ousl.studentapi.service;
 
+import lk.ousl.studentapi.dto.StudentDTO;
 import lk.ousl.studentapi.entity.Student;
 import lk.ousl.studentapi.repository.StudentRepository;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,34 +19,64 @@ public class StudentService {
         this.studentRepository = studentRepository;
     }
 
-    public List<Student> getAllStudents() {
-        return studentRepository.findAll();
+    private StudentDTO convertToDTO(Student student) {
+        return new StudentDTO(
+                student.getId(),
+                student.getName(),
+                student.getEmail(),
+                student.getCourse()
+        );
     }
 
-    public Optional<Student> getStudentById(Long id) {
-        return studentRepository.findById(id);
+    public List<StudentDTO> getAllStudents() {
+        return studentRepository.findAll()
+                .stream()
+                .map(this::convertToDTO)
+                .toList();
     }
 
-    public Student createStudent(Student student) {
-        return studentRepository.save(student);
+    public Optional<StudentDTO> getStudentById(Long id) {
+        return studentRepository.findById(id)
+                .map(this::convertToDTO);
     }
 
-    public Optional<Student> updateStudent(Long id, Student studentDetails) {
+    public StudentDTO createStudent(StudentDTO studentDTO) {
+
+        Student student = new Student(
+                studentDTO.getName(),
+                studentDTO.getEmail(),
+                studentDTO.getCourse()
+        );
+
+        Student savedStudent = studentRepository.save(student);
+
+        return convertToDTO(savedStudent);
+    }
+
+    public Optional<StudentDTO> updateStudent(
+            Long id, StudentDTO studentDTO) {
+
         return studentRepository.findById(id).map(student -> {
-            student.setName(studentDetails.getName());
-            student.setEmail(studentDetails.getEmail());
-            student.setCourse(studentDetails.getCourse());
 
-            return studentRepository.save(student);
+            student.setName(studentDTO.getName());
+            student.setEmail(studentDTO.getEmail());
+            student.setCourse(studentDTO.getCourse());
+
+            Student updatedStudent = studentRepository.save(student);
+
+            return convertToDTO(updatedStudent);
         });
     }
 
     public boolean deleteStudent(Long id) {
+
         if (!studentRepository.existsById(id)) {
             return false;
         }
 
         studentRepository.deleteById(id);
+
         return true;
     }
 }
+

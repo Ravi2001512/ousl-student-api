@@ -1,7 +1,7 @@
 
 package lk.ousl.studentapi.controller;
 
-import lk.ousl.studentapi.entity.Student;
+import lk.ousl.studentapi.dto.StudentDTO;
 import lk.ousl.studentapi.service.StudentService;
 
 import org.springframework.http.HttpStatus;
@@ -22,13 +22,15 @@ public class StudentController {
 
     // Get all students
     @GetMapping
-    public List<Student> getAllStudents() {
+    public List<StudentDTO> getAllStudents() {
         return studentService.getAllStudents();
     }
 
     // Get student by ID
     @GetMapping("/{id}")
-    public ResponseEntity<Student> getStudentById(@PathVariable Long id) {
+    public ResponseEntity<StudentDTO> getStudentById(
+            @PathVariable Long id) {
+
         return studentService.getStudentById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -36,25 +38,32 @@ public class StudentController {
 
     // Create new student
     @PostMapping
-    public ResponseEntity<Student> createStudent(@RequestBody Student student) {
-        Student savedStudent = studentService.createStudent(student);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedStudent);
+    public ResponseEntity<StudentDTO> createStudent(
+            @RequestBody StudentDTO studentDTO) {
+
+        StudentDTO savedStudent =
+                studentService.createStudent(studentDTO);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(savedStudent);
     }
 
     // Update student
     @PutMapping("/{id}")
-    public ResponseEntity<Student> updateStudent(
+    public ResponseEntity<StudentDTO> updateStudent(
             @PathVariable Long id,
-            @RequestBody Student studentDetails) {
+            @RequestBody StudentDTO studentDTO) {
 
-        return studentService.updateStudent(id, studentDetails)
+        return studentService.updateStudent(id, studentDTO)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     // Delete student
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteStudent(
+            @PathVariable Long id) {
+
         boolean deleted = studentService.deleteStudent(id);
 
         if (!deleted) {
@@ -64,3 +73,4 @@ public class StudentController {
         return ResponseEntity.noContent().build();
     }
 }
+
