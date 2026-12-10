@@ -9,3 +9,6 @@ target/
 .DS_Store
 project.zip
 *.save
+
+# Local Docker image archive
+/ousl-student-api.tar

@@ -1,7 +1,4 @@
-.git
-.gitignore
-target
-project.zip
-HELP.md
-*.pem
-.env
+**
+!Dockerfile
+!target/
+!target/student-api-0.0.1-SNAPSHOT.jar
