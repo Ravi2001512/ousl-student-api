@@ -43,9 +43,9 @@ public class StudentService {
     public StudentDTO createStudent(StudentDTO studentDTO) {
 
         Student student = new Student(
-                studentDTO.getName(),
-                studentDTO.getEmail(),
-                studentDTO.getCourse()
+                studentDTO.name(),
+                studentDTO.email(),
+                studentDTO.course()
         );
 
         Student savedStudent = studentRepository.save(student);
@@ -58,9 +58,9 @@ public class StudentService {
 
         return studentRepository.findById(id).map(student -> {
 
-            student.setName(studentDTO.getName());
-            student.setEmail(studentDTO.getEmail());
-            student.setCourse(studentDTO.getCourse());
+            student.setName(studentDTO.name());
+            student.setEmail(studentDTO.email());
+            student.setCourse(studentDTO.course());
 
             Student updatedStudent = studentRepository.save(student);
 
@@ -79,4 +79,3 @@ public class StudentService {
         return true;
     }
 }
-

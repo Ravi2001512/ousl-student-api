@@ -45,8 +45,8 @@ class StudentServiceTest {
                 studentService.getAllStudents();
 
         assertEquals(1, result.size());
-        assertEquals("Nimal Perera", result.get(0).getName());
-        assertEquals("nimal@gmail.com", result.get(0).getEmail());
+        assertEquals("Nimal Perera", result.get(0).name());
+        assertEquals("nimal@gmail.com", result.get(0).email());
     }
 
     @Test
@@ -66,7 +66,7 @@ class StudentServiceTest {
                 studentService.getStudentById(1L);
 
         assertTrue(result.isPresent());
-        assertEquals("Nimal Perera", result.get().getName());
+        assertEquals("Nimal Perera", result.get().name());
     }
 
     @Test
@@ -101,9 +101,9 @@ class StudentServiceTest {
         StudentDTO result =
                 studentService.createStudent(dto);
 
-        assertEquals(2L, result.getId());
-        assertEquals("Kamal Silva", result.getName());
-        assertEquals("IT", result.getCourse());
+        assertEquals(2L, result.id());
+        assertEquals("Kamal Silva", result.name());
+        assertEquals("IT", result.course());
     }
 
     @Test
@@ -133,9 +133,9 @@ class StudentServiceTest {
                 studentService.updateStudent(1L, updated);
 
         assertTrue(result.isPresent());
-        assertEquals("New Name", result.get().getName());
-        assertEquals("new@gmail.com", result.get().getEmail());
-        assertEquals("Software Engineering", result.get().getCourse());
+        assertEquals("New Name", result.get().name());
+        assertEquals("new@gmail.com", result.get().email());
+        assertEquals("Software Engineering", result.get().course());
     }
 
     @Test

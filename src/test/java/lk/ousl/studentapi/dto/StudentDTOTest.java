@@ -7,21 +7,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class StudentDTOTest {
 
-    // Test 1: Default constructor
     @Test
-    void defaultConstructor_shouldInitializeEmptyFields() {
-
-        StudentDTO dto = new StudentDTO();
-
-        assertNull(dto.getId());
-        assertNull(dto.getName());
-        assertNull(dto.getEmail());
-        assertNull(dto.getCourse());
-    }
-
-    // Test 2: Parameterized constructor
-    @Test
-    void parameterizedConstructor_shouldSetAllFields() {
+    void constructor_shouldInitializeAllFields() {
 
         StudentDTO dto = new StudentDTO(
                 1L,
@@ -30,26 +17,42 @@ class StudentDTOTest {
                 "Computer Science"
         );
 
-        assertEquals(1L, dto.getId());
-        assertEquals("Ravindu", dto.getName());
-        assertEquals("ravindu@example.com", dto.getEmail());
-        assertEquals("Computer Science", dto.getCourse());
+        assertEquals(1L, dto.id());
+        assertEquals("Ravindu", dto.name());
+        assertEquals("ravindu@example.com", dto.email());
+        assertEquals("Computer Science", dto.course());
     }
 
-    // Test 3: Setters and Getters
     @Test
-    void settersAndGetters_shouldWorkCorrectly() {
+    void recordsWithSameValues_shouldBeEqual() {
 
-        StudentDTO dto = new StudentDTO();
+        StudentDTO first = new StudentDTO(
+                1L, "Ravindu",
+                "ravindu@example.com",
+                "Computer Science"
+        );
 
-        dto.setId(2L);
-        dto.setName("Nimal");
-        dto.setEmail("nimal@example.com");
-        dto.setCourse("Information Technology");
+        StudentDTO second = new StudentDTO(
+                1L, "Ravindu",
+                "ravindu@example.com",
+                "Computer Science"
+        );
 
-        assertEquals(2L, dto.getId());
-        assertEquals("Nimal", dto.getName());
-        assertEquals("nimal@example.com", dto.getEmail());
-        assertEquals("Information Technology", dto.getCourse());
+        assertEquals(first, second);
+        assertEquals(first.hashCode(), second.hashCode());
+    }
+
+    @Test
+    void toString_shouldContainStudentDetails() {
+
+        StudentDTO dto = new StudentDTO(
+                1L,
+                "Ravindu",
+                "ravindu@example.com",
+                "Computer Science"
+        );
+
+        assertTrue(dto.toString().contains("Ravindu"));
+        assertTrue(dto.toString().contains("Computer Science"));
     }
 }
